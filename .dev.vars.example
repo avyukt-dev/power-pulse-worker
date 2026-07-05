@@ -1,0 +1,3 @@
+ADMIN_PASSWORD=replace-with-local-admin-password
+DEVICE_SECRET_PEPPER=replace-with-local-device-secret-pepper
+SESSION_SECRET=replace-with-local-session-secret

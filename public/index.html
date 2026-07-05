@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>PowerPulse Control</title>
+	<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+	<header>
+		<h1>PowerPulse</h1>
+		<nav>
+			<button id="logout-btn" style="display:none">Logout</button>
+		</nav>
+	</header>
+	<main>
+		<div id="login-section">
+			<h2>Login Required</h2>
+			<form id="login-form">
+				<label for="password">Admin Password</label>
+				<input type="password" id="password" name="password" required autocomplete="current-password">
+				<button type="submit">Login</button>
+			</form>
+			<p id="login-error" class="error" style="display:none"></p>
+		</div>
+
+		<div id="dashboard-section" style="display:none">
+			<section id="device-status">
+				<h2>Device Status</h2>
+				<div class="status-grid" id="device-info">
+					<div class="status-item">
+						<span class="label">Device</span>
+						<span class="value" id="device-name">—</span>
+					</div>
+					<div class="status-item">
+						<span class="label">Status</span>
+						<span class="value" id="device-status-badge">—</span>
+					</div>
+					<div class="status-item">
+						<span class="label">Last Seen</span>
+						<span class="value" id="device-last-seen">—</span>
+					</div>
+					<div class="status-item">
+						<span class="label">Firmware</span>
+						<span class="value" id="device-firmware">—</span>
+					</div>
+				</div>
+			</section>
+
+			<section id="command-section">
+				<h2>Send Command</h2>
+				<div id="command-buttons">
+					<button id="btn-press-power" class="btn-action" data-action="press_power">Press Power</button>
+					<button id="btn-long-press" class="btn-action" data-action="long_press_power">Long Press Power</button>
+				</div>
+				<p id="command-result" class="message" style="display:none"></p>
+			</section>
+
+			<section id="recent-commands">
+				<h2>Recent Commands</h2>
+				<div class="table-wrapper">
+					<table id="commands-table">
+						<thead>
+							<tr>
+								<th>ID</th>
+								<th>Action</th>
+								<th>Status</th>
+								<th>Pulse (ms)</th>
+								<th>Created</th>
+								<th>Completed</th>
+							</tr>
+						</thead>
+						<tbody id="commands-body">
+							<tr><td colspan="6">Loading...</td></tr>
+						</tbody>
+					</table>
+				</div>
+			</section>
+		</div>
+	</main>
+
+	<script src="/app.js"></script>
+</body>
+</html>
